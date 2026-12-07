@@ -16,5 +16,6 @@ Fijado un if para evitar la salida fuera del índice.
 
 CSS: 
 Creada la hoja de estilo.
+Añadidos estilos para fondo de web y la caja contenedora de la novela visual. Falta fondo a añadir.
 
 Fecha de inicio 07122026
