@@ -6,11 +6,47 @@
     <meta name="description" content="Visual Novel-Interciclo">
     <meta name="keywords" content="Visual Novel, VN, Game, Interactive Story">
     <meta name="author" content="ACS-cd">
+    <link rel="stylesheet" href="style.css">
 	<title>Visual Novel</title>
 </head>
 <body>
     <h1>Bienvenido a la Visual Novel(Provisional)</h1>
-    <p>Relleno a cambiar</p>
+
+    <!--Juego-->
+    <div id="juego">
+        <!--Sprites de personajes  -->
+
+        <!--caja de texto-->
+        <div id="cajatexto">
+            <p id="dialogo">Mimimimimi</p>
+            <button id="continuar">Continuar</button>
+        </div>
+    </div>
+    
+    <!--JavaScript-->
+    <script>
+        const dialogo = document.getElementById('dialogo');
+        const continuar = document.getElementById('continuar');
+
+        //Lista de diálogos
+        const dialogos = [
+            "Mimimimimi",
+            "Mimimimimix2",
+            "Mimimimimix3",
+            "Fin de la demo."
+        ];
+
+        //índice del diálogo actual
+        let indiceDialogo = 0;
+
+      
+        continuar.addEventListener('click', function () {
+                if (indiceDialogo < dialogos.length - 1) {
+                indiceDialogo++; //Muestra la siguiente línea.
+                dialogo.textContent = dialogos[indiceDialogo]; //No se sale de las líneas preestablecidas.
+            }
+            });
+    </script>
 
 </body>
 </html>
