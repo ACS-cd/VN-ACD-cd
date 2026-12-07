@@ -1,0 +1,38 @@
+/*Estilos de página*/
+
+/*Fondo web*/
+body {
+    color: white;
+    background-color: #121212; /*Color provisional, cambiar después*/
+    font-family: Optima, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/*Estilo del cuadrado que contiene la novela visual*/
+#juego {
+    width: 800px;
+    height: 600px;
+
+    /*Imagen de fondo, añadir después. En JavaScript se puede cambiar el fondo con la historia si termina siendo necesario.*/
+    background-image: url('fondo.jpg');
+
+    /*Ajustar la imagen para que cubra el cuadrado*/
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 2px solid #fff; /*Borde provisional, cambiar después*/
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+#cajatexto, #dialogo {
+    color: white;
+}
