@@ -37,7 +37,7 @@ body {
 #sprite {
     position: absolute;
     bottom: 0;
-    left: 150px; /*Posición a la izquierda del cuadrado*/
+    left: 250px; /*Posición a la izquierda del cuadrado*/
     transform: translateX(-50%);
     max-height: 90%; /*No debe ser más grande que el cuadrado*/
     z-index: 1; /*Sprite debajo del texto*/
@@ -58,7 +58,7 @@ body {
     z-index: 2; /*Texto encima del sprite*/
 }
 
-/*Estilo del nombre del personaje*/
+/*Estilo del nombre de Jessie*/
 .jessie {
     position: absolute;
     top: -30px; /*Posición encima de la caja de texto*/
@@ -72,12 +72,25 @@ body {
     font-size: 1.2em;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
 }
-/*Estilo del nombre del personaje*/
+/*Estilo del nombre del jugador*/
 .jugador {
     position: absolute;
     top: -30px; /*Posición encima de la caja de texto*/
     right: 20px;
     background-color: rgb(133, 133, 133);
+    color: white;
+    border-radius: 5px;
+    border: 1px solid #ffffff;
+    padding: 5px 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
+}
+.desconocido {
+    position: absolute;
+    top: -30px; /*Posición encima de la caja de texto*/
+    left: 20px;
+    background-color: rgb(119, 119, 119);
     color: white;
     border-radius: 5px;
     border: 1px solid #ffffff;
