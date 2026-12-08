@@ -15,9 +15,11 @@
     <!--Juego-->
     <div id="juego">
         <!--Sprites de personajes  -->
+        <img id="sprite" src="Media/jessie.png" alt="Sprite de personaje provisional">
 
         <!--caja de texto-->
         <div id="cajatexto">
+            <p id="nombreJ">Jessie</p>
             <p id="dialogo">Mimimimimi</p>
             <button id="continuar">Continuar</button>
         </div>
@@ -27,23 +29,49 @@
     <script>
         const dialogo = document.getElementById('dialogo');
         const continuar = document.getElementById('continuar');
+        const nombrePersonaje = document.getElementById('nombreJ');
+        const sprite = document.getElementById('sprite');
 
-        //Lista de diálogos
+        //Lista de diálogos con su sprite correspondiente (en este caso, solo se muestra el sprite de Jessie)
         const dialogos = [
-            "Mimimimimi",
-            "Mimimimimix2",
-            "Mimimimimix3",
-            "Fin de la demo."
+            {nombre: "", sprite:null, texto: "Bienvenido a la Visual Novel."},
+            { nombre: "Jessie", texto: "Mimimimimi", sprite: "Media/jessie.png" },
+            { nombre: "Jessie", texto: "Mimimimimix2", sprite: "Media/jessie.png" },
+            { nombre: "Jessie", texto: "Mimimimimix3", sprite: "Media/jessie.png" },
+            { nombre: "Jessie", texto: "Fin de la demo.", sprite: "Media/jessie.png" }
         ];
 
         //índice del diálogo actual
         let indiceDialogo = 0;
 
-      
+        function mostrarDialogo() {
+            const dialogoActual = dialogos[indiceDialogo];
+            dialogo.textContent = dialogoActual.texto;
+            
+            //Enseñar el nombre si está vacío o no.
+            if (dialogoActual.nombre) {
+                nombrePersonaje.style.display = "block";
+                nombrePersonaje.textContent = dialogoActual.nombre;
+            } else {
+                nombrePersonaje.style.display = "none";
+            }
+
+            //Enseñar el sprite si está vacío o no.
+            if (dialogoActual.sprite) {
+                sprite.style.display = "block";
+                sprite.src = dialogoActual.sprite;
+            } else {
+                sprite.style.display = "none";
+            }
+
+        }
+
+        mostrarDialogo(); // Mostrar el primer diálogo al cargar la página
+
         continuar.addEventListener('click', function () {
                 if (indiceDialogo < dialogos.length - 1) {
                 indiceDialogo++; //Muestra la siguiente línea.
-                dialogo.textContent = dialogos[indiceDialogo]; //No se sale de las líneas preestablecidas.
+                mostrarDialogo(); //Actualiza la caja de texto con el nuevo diálogo.
             }
             });
     </script>

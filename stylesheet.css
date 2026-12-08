@@ -33,6 +33,42 @@ body {
     overflow: hidden;
 }
 
-#cajatexto, #dialogo {
+/*Sprite del personaje*/
+#sprite {
+    position: absolute;
+    bottom: 0;
+    left: 150px; /*Posición a la izquierda del cuadrado*/
+    transform: translateX(-50%);
+    max-height: 90%; /*No debe ser más grande que el cuadrado*/
+    z-index: 1; /*Sprite debajo del texto*/
+}
+
+/*Estilo de la caja de texto*/
+#cajatexto {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    padding: 20px;
+    background-color: rgba(41, 99, 165, 0.555);
+    box-sizing: border-box;
+    border-radius: 10px;
     color: white;
+    z-index: 2; /*Texto encima del sprite*/
+}
+
+/*Estilo del nombre del personaje*/
+#nombreJ {
+    position: absolute;
+    top: -30px; /*Posición encima de la caja de texto*/
+    left: 20px;
+    background-color: rgb(224, 100, 197);
+    color: white;
+    border-radius: 5px;
+    border: 1px solid #ffffff;
+    padding: 5px 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
 }

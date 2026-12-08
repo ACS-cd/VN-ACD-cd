@@ -18,4 +18,16 @@ CSS:
 Creada la hoja de estilo.
 Añadidos estilos para fondo de web y la caja contenedora de la novela visual. Falta fondo a añadir.
 
+Sesión 2:
+Personajes:
+Añadido sprite provisional.
+Unir imagen con su propio nombre y diálogo usando const.
+
+CSS:
+Añadido estilo para la caja de texto y posicionamiento obligatorio por encima del sprite.
+Añadido estilo para el nombre del personaje Jessie. A añadir: jugador, narrador, James, etc.
+Colocado el sprite dentro del cuadradado de la novela visual. Posicionamiento a la izquierda.
+Colores provisionales.
+
+
 Fecha de inicio 07122026
