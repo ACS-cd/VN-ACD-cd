@@ -15,13 +15,18 @@
     <!--Juego-->
     <div id="juego">
         <!--Sprites de personajes  -->
-        <img id="sprite" src="Media/jessie.png" alt="Sprite de personaje provisional">
+        <img id="sprite" src="Media/jessie.png" alt="Sprite de Jessie de Pokemon con el uniforme de Team Rocket">
 
         <!--caja de texto-->
         <div id="cajatexto">
             <p id="nombreJ">Jessie</p>
             <p id="dialogo"></p>
             <button id="continuar">Continuar</button>
+        </div>
+        <!-- Contenedor para los botones de opciones-->
+        <div id="caja-opciones" style="display: none;">
+            <button id="opcion1" class="boton-opcion"></button>
+            <button id="opcion2" class="boton-opcion"></button>
         </div>
     </div>
 
@@ -38,6 +43,9 @@
         const continuar = document.getElementById('continuar');
         const nombrePersonaje = document.getElementById('nombreJ');
         const sprite = document.getElementById('sprite');
+        const cajaOpciones = document.getElementById('caja-opciones');
+        const botonOpcion1 = document.getElementById('opcion1');
+        const botonOpcion2 = document.getElementById('opcion2');
 
         //Lista de diálogos con su sprite correspondiente (en este caso, solo se muestra el sprite de Jessie)
         const dialogos = [
@@ -55,6 +63,17 @@
             {nombre: "Jugador",     clase: "jugador",              sprite: null,                    fondo: "Media/prado.jpeg",  texto: "¿La organización más poderosa del mundo? ¿Medac?..." },
             {nombre: "Jugador",     clase: "jugador",              sprite: null,                    fondo: "Media/prado.jpeg",  texto: "Si tu lo dices..." },
             {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",      fondo: "Media/prado.jpeg",  texto: "Mira mocoso, esto es serio. En esta economía no me pagan lo suficiente, así que a callar. Hoy soy Team Medac." },
+            {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",      fondo: "Media/prado.jpeg",  texto: "Y tú vas a ayudarme, así que dame todos tus pokemons." },
+            {nombre: "Jugador",     clase: "jugador",              sprite: null,                    fondo: "Media/prado.jpeg",  texto: "¿Qué? ¡No! ¡No pienso dar mis pokemons a una desconocida!" },
+            {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",   fondo: "Media/prado.jpeg",  texto: "¡Ya me has oído! Ya vas soltando prenda, mocoso." },
+            {nombre: "Jugador",     clase: "jugador",              sprite: null,                    fondo: "Media/prado.jpeg",  texto: "...",
+                //Dos opciones para el jugador, que se muestran como botones en la interfaz.
+                opciones: [
+                    {texto: "No le doy mis pokemons", valor: "nodoy"},
+                    {texto: "Le doy mis pokemons", valor: "doy"},
+                ]
+             },
+             {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",      fondo: "Media/prado.jpeg",  texto: "Eres lo que no hay... Anda toma." },
         ];
 
         //índice del diálogo actual
@@ -88,7 +107,43 @@
                 sprite.style.display = "none";
             }
 
+            //Decisiones del jugador, si hay opciones, se muestran los botones de opciones y se oculta el botón de continuar. Si no hay opciones, se muestra el botón de continuar y se ocultan los botones de opciones.
+            if (dialogoActual.opciones) {
+                continuar.style.display = "none";
+                cajaOpciones.style.display = "flex";
+        
+                botonOpcion1.textContent = dialogoActual.opciones[0].texto;
+                botonOpcion2.textContent = dialogoActual.opciones[1].texto;
+
+                botonOpcion1.onclick = () => elegir(dialogoActual.opciones[0].valor);
+                botonOpcion2.onclick = () => elegir(dialogoActual.opciones[1].valor);
+            } else {
+                continuar.style.display = "inline-block";
+                cajaOpciones.style.display = "none";
+            }
+
+            //Resultados de las decisiones.
+            function elegir(valor) {
+                if (valor === "doy") {
+                    jessieEnfadada = false;
+                    respuesta = { 
+                            nombre: "Jessie", clase: "jessie", sprite: "Media/jessiehappy.png", fondo: "Media/prado.jpeg", 
+                            texto: "Ves, si yo sabía que te habían educado bien en casa." 
+                        };
+                } else if (valor === "nodoy") {
+                    jessieEnfadada = true; //guardar el estado de la opcion para usar en un futuro (no demo).
+                    respuesta = { 
+                        nombre: "Jessie", clase: "jessie", sprite: "Media/jessiemad.png", fondo: "Media/prado.jpeg", 
+                        texto: "¡Ahora verás, insolente! ¡Te vas a arrepentir de no darme tus pokemons!" 
+                }; }
+
+            // 2. Inserta la línea de respuesta justo después del diálogo actual y avanza a ella
+            dialogos.splice(indiceDialogo + 1, 0, respuesta);
+            indiceDialogo++;
+            mostrarDialogo();
+            }
         }
+
 
         mostrarDialogo(); // Mostrar el primer diálogo al cargar la página
 

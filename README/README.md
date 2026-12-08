@@ -26,9 +26,10 @@ Añadidos fondo de inicio y pradera.
 
 CSS:
 Añadido estilo para la caja de texto y posicionamiento obligatorio por encima del sprite.
-Añadido estilo para el nombre del personaje Jessie. A añadir: jugador, narrador, James, etc.
+Añadido estilo para el nombre del personaje Jessie, desconocido y jugador.
 Colocado el sprite dentro del cuadradado de la novela visual. Posicionamiento a la izquierda.
 Colores provisionales.
+Añadidos sprites definitivos de Jessie y líneas de historia.
 
 
 Fecha de inicio 07122026
