@@ -20,13 +20,20 @@
         <!--caja de texto-->
         <div id="cajatexto">
             <p id="nombreJ">Jessie</p>
-            <p id="dialogo">Mimimimimi</p>
+            <p id="dialogo"></p>
             <button id="continuar">Continuar</button>
         </div>
     </div>
+
+    <footer id="pie-pagina">
+        <p>Todo el arte se ha sido creado por una <strong>mano humana</strong>.</p>
+        <p>Desarrollado por <strong>ACS-cd</strong></p>
+        <p class="aviso-legal">Fan-game sin ánimo de lucro. Personajes propiedad de sus respectivos autores.</p>
+    </footer>
     
     <!--JavaScript-->
     <script>
+        const juego = document.getElementById('juego');
         const dialogo = document.getElementById('dialogo');
         const continuar = document.getElementById('continuar');
         const nombrePersonaje = document.getElementById('nombreJ');
@@ -34,11 +41,17 @@
 
         //Lista de diálogos con su sprite correspondiente (en este caso, solo se muestra el sprite de Jessie)
         const dialogos = [
-            {nombre: "", sprite:null, texto: "Bienvenido a la Visual Novel."},
-            { nombre: "Jessie", texto: "Mimimimimi", sprite: "Media/jessie.png" },
-            { nombre: "Jessie", texto: "Mimimimimix2", sprite: "Media/jessie.png" },
-            { nombre: "Jessie", texto: "Mimimimimix3", sprite: "Media/jessie.png" },
-            { nombre: "Jessie", texto: "Fin de la demo.", sprite: "Media/jessie.png" }
+            {nombre: "",        clase: "",          sprite:null,                fondo: null,                texto: "..."},
+            {nombre: "",        clase: "",          sprite:null,                fondo: null,                texto: "¡HEY! Este respira, meowth."},
+            {nombre: "",        clase: "",          sprite:null,                fondo: null,                texto: "¡Venga, arriba! Que esto no es un hotel."},
+            {nombre: "Jugador", clase: "jugador",   sprite:null,                fondo: null,                texto: "...Cinco minutos más..."},
+            {nombre: "",        clase: "",          sprite: null,               fondo: null,                texto: "¿Cómo que cinco minutos? Como te levante yo te llevas un capo, mocoso.", },
+            {nombre: "Jugador", clase: "jugador",   sprite:null,                fondo: "Media/inicio.jpeg", texto: "¡Vale, vale! Me levanto, me levanto..."},
+            {nombre: "Jugador", clase: "jugador",   sprite:null,                fondo: "Media/inicio.jpeg", texto: "Que prisas, ya ni siestas me puedo echar..."},
+            {nombre: "Jugador", clase: "jugador",   sprite:null,                fondo: "Media/inicio.jpeg", texto: "¿Uh? Espera, esta no es mi casa."},
+            {nombre: "",        clase: "",          sprite: null,               fondo: "Media/prado.jpeg",  texto: "Ya era de que te dieras cuenta donde duermes, niñato." },
+            {nombre: "Jugador", clase: "jugador",   sprite: null,               fondo: "Media/prado.jpeg",  texto: "¿Y tú donde vas con el cosplay, abuela?" },
+            {nombre: "Jessie",  clase: "jessie",    sprite: "Media/jessie.png", fondo: "Media/prado.jpeg",  texto: "¡¿Cosplay?! ¡¿Cosplay?! ¡¿Pero qué dices, mocoso?! Esto es un uniforme de trabajo, y no es cualquier uniforme, es el uniforme de la organización más poderosa del mundo." },
         ];
 
         //índice del diálogo actual
@@ -52,8 +65,16 @@
             if (dialogoActual.nombre) {
                 nombrePersonaje.style.display = "block";
                 nombrePersonaje.textContent = dialogoActual.nombre;
+                nombrePersonaje.className = dialogoActual.clase;
             } else {
                 nombrePersonaje.style.display = "none";
+            }
+
+            //Enseñar el fondo si está vacío o no.
+            if (dialogoActual.fondo) {
+                juego.style.backgroundImage = `url('${dialogoActual.fondo}')`;
+            } else {
+                juego.style.backgroundImage = "none";
             }
 
             //Enseñar el sprite si está vacío o no.

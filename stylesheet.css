@@ -18,8 +18,8 @@ body {
     width: 800px;
     height: 600px;
 
-    /*Imagen de fondo, añadir después. En JavaScript se puede cambiar el fondo con la historia si termina siendo necesario.*/
-    background-image: url('fondo.jpg');
+    /*Imagen de fondo. En JavaScript se puede cambiar el fondo con la historia.*/
+    
 
     /*Ajustar la imagen para que cubra el cuadrado*/
     background-size: cover;
@@ -59,11 +59,25 @@ body {
 }
 
 /*Estilo del nombre del personaje*/
-#nombreJ {
+.jessie {
     position: absolute;
     top: -30px; /*Posición encima de la caja de texto*/
     left: 20px;
     background-color: rgb(224, 100, 197);
+    color: white;
+    border-radius: 5px;
+    border: 1px solid #ffffff;
+    padding: 5px 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
+}
+/*Estilo del nombre del personaje*/
+.jugador {
+    position: absolute;
+    top: -30px; /*Posición encima de la caja de texto*/
+    right: 20px;
+    background-color: rgb(133, 133, 133);
     color: white;
     border-radius: 5px;
     border: 1px solid #ffffff;

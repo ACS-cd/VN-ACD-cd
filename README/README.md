@@ -22,6 +22,7 @@ Sesión 2:
 Personajes:
 Añadido sprite provisional.
 Unir imagen con su propio nombre y diálogo usando const.
+Añadidos fondo de inicio y pradera.
 
 CSS:
 Añadido estilo para la caja de texto y posicionamiento obligatorio por encima del sprite.
