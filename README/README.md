@@ -30,6 +30,7 @@ Añadido estilo para el nombre del personaje Jessie, desconocido y jugador.
 Colocado el sprite dentro del cuadradado de la novela visual. Posicionamiento a la izquierda.
 Colores provisionales.
 Añadidos sprites definitivos de Jessie y líneas de historia.
+Test de botones de decisiones, con JavaScript y CSS. Cambiar CSS en botones y aplicar estilo a botçon continuar, aún pendiente.
 
 
 Fecha de inicio 07122026
