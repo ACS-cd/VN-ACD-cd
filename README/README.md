@@ -32,5 +32,12 @@ Colores provisionales.
 Añadidos sprites definitivos de Jessie y líneas de historia.
 Test de botones de decisiones, con JavaScript y CSS. Cambiar CSS en botones y aplicar estilo a botçon continuar, aún pendiente.
 
+Sesión 3:
+HTML:
+Arregladas incoherencias de guión.
+Añadidas líneas de diálogo. Sprite y fondo específico en línea 80 ausente.
+
+CSS:
+Cambio de color en clase .boton-opcion y boton-hover.
 
 Fecha de inicio 07122026
