@@ -17,6 +17,11 @@
         <!--Sprites de personajes  -->
         <img id="sprite" src="Media/jessie.png" alt="Sprite de Jessie de Pokemon con el uniforme de Team Rocket">
 
+        <!--Barra de vida-->
+        <div id="barra-vida">
+            <div id="relleno-vida"></div>
+        </div>
+
         <!--caja de texto-->
         <div id="cajatexto">
             <p id="nombreJ">Jessie</p>
@@ -46,6 +51,20 @@
         const cajaOpciones      = document.getElementById('caja-opciones');
         const botonOpcion1      = document.getElementById('opcion1');
         const botonOpcion2      = document.getElementById('opcion2');
+        const rellenoVida       = document.getElementById('relleno-vida');
+
+        //Stats para la batalla. Meter la barra en los diálogos específicos con barra:true.
+        let vidaActual  = 10;
+        const vidaMax   = 10;
+        function actualizarBarra() {
+            const porcentaje = vidaActual / vidaMax * 100;
+            rellenoVida.style.width= porcentaje + "%";
+        }
+        function recibirDano(dano) { //Para llamarlo en un diálogo o batalla específica usar dano: numero
+            vidaActual -=dano;
+            if (vidaActual < 0) vidaActual = 0;
+            actualizarBarraVida();
+        }
 
         //Lista de diálogos con su sprite correspondiente (en este caso, solo se muestra el sprite de Jessie)
         const dialogos = [
