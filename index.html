@@ -38,14 +38,14 @@
     
     <!--JavaScript-->
     <script>
-        const juego = document.getElementById('juego');
-        const dialogo = document.getElementById('dialogo');
-        const continuar = document.getElementById('continuar');
-        const nombrePersonaje = document.getElementById('nombreJ');
-        const sprite = document.getElementById('sprite');
-        const cajaOpciones = document.getElementById('caja-opciones');
-        const botonOpcion1 = document.getElementById('opcion1');
-        const botonOpcion2 = document.getElementById('opcion2');
+        const juego             = document.getElementById('juego');
+        const dialogo           = document.getElementById('dialogo');
+        const continuar         = document.getElementById('continuar');
+        const nombrePersonaje   = document.getElementById('nombreJ');
+        const sprite            = document.getElementById('sprite');
+        const cajaOpciones      = document.getElementById('caja-opciones');
+        const botonOpcion1      = document.getElementById('opcion1');
+        const botonOpcion2      = document.getElementById('opcion2');
 
         //Lista de diálogos con su sprite correspondiente (en este caso, solo se muestra el sprite de Jessie)
         const dialogos = [
@@ -69,8 +69,8 @@
             {nombre: "Jugador",     clase: "jugador",              sprite: null,                    fondo: "Media/prado.jpeg",  texto: "...",
                 //Dos opciones para el jugador, que se muestran como botones en la interfaz.
                 opciones: [
-                    {texto: "No le doy mis pokemons", valor: "nodoy"},
-                    {texto: "Le doy mis pokemons", valor: "doy"},
+                    {texto: "No le doy mis pokemons",   valor: "nodoy"},
+                    {texto: "Le doy mis pokemons",      valor: "doy"},
                 ]
              },
              {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",      fondo: "Media/prado.jpeg",  texto: "¡...Pero si no tienes pokemons!" },
@@ -78,6 +78,7 @@
              {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",         fondo: "Media/prado.jpeg",  texto: "Me tenía que tocar el paleto de pueblo..."},
              {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",         fondo: "Media/prado.jpeg",  texto: "Anda toma, ve a buscarme un pokemon para pagarme."},
              {nombre: "",            clase: "",                     sprite: null,                       fondo: "Media/prado.jpeg",  texto: "Has obtenido una pokeball."},
+             {nombre: "???",         clase: "desconocido",          sprite: null,                       fondo: "Media/prado.jpeg",  texto: "¡!"}
         ];
 
         //índice del diálogo actual
@@ -89,32 +90,32 @@
             
             //Enseñar el nombre si está vacío o no.
             if (dialogoActual.nombre) {
-                nombrePersonaje.style.display = "block";
-                nombrePersonaje.textContent = dialogoActual.nombre;
-                nombrePersonaje.className = dialogoActual.clase;
+                nombrePersonaje.style.display   = "block";
+                nombrePersonaje.textContent     = dialogoActual.nombre;
+                nombrePersonaje.className       = dialogoActual.clase;
             } else {
-                nombrePersonaje.style.display = "none";
+                nombrePersonaje.style.display   = "none";
             }
 
             //Enseñar el fondo si está vacío o no.
             if (dialogoActual.fondo) {
-                juego.style.backgroundImage = `url('${dialogoActual.fondo}')`;
+                juego.style.backgroundImage     = `url('${dialogoActual.fondo}')`;
             } else {
-                juego.style.backgroundImage = "none";
+                juego.style.backgroundImage     = "none";
             }
 
             //Enseñar el sprite si está vacío o no.
             if (dialogoActual.sprite) {
-                sprite.style.display = "block";
-                sprite.src = dialogoActual.sprite;
+                sprite.style.display            = "block";
+                sprite.src                      = dialogoActual.sprite;
             } else {
-                sprite.style.display = "none";
+                sprite.style.display            = "none";
             }
 
             //Decisiones del jugador, si hay opciones, se muestran los botones de opciones y se oculta el botón de continuar. Si no hay opciones, se muestra el botón de continuar y se ocultan los botones de opciones.
             if (dialogoActual.opciones) {
-                continuar.style.display = "none";
-                cajaOpciones.style.display = "flex";
+                continuar.style.display         = "none";
+                cajaOpciones.style.display      = "flex";
         
                 botonOpcion1.textContent = dialogoActual.opciones[0].texto;
                 botonOpcion2.textContent = dialogoActual.opciones[1].texto;

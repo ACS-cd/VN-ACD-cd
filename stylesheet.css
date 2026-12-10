@@ -1,26 +1,29 @@
 /*Estilos de página*/
 
 /*Fondo web*/
+/* Maquetación general de la web con CSS Grid */
 body {
-    color: white;
-    background-color: #121212; /*Color provisional, cambiar después*/
-    font-family: Optima, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* 3 filas: Título (arriba), Juego (centro), Footer (abajo) */
+    grid-template-columns: 1fr;        /* 1 sola columna centrada */
+    justify-items: center;             /* Centra horizontalmente todos los bloques */
+    align-items: center;               /* Centra verticalmente cada bloque en su fila */
+    gap: 15px;                         /* Separación limpia entre título, juego y footer */
+    
+    min-height: 100vh;
     margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #121212;
+    color: white;
+    font-family: Optima, sans-serif;
 }
 
 /*Estilo del cuadrado que contiene la novela visual*/
 #juego {
     width: 800px;
     height: 600px;
-
-    /*Imagen de fondo. En JavaScript se puede cambiar el fondo con la historia.*/
     
-
     /*Ajustar la imagen para que cubra el cuadrado*/
     background-size: cover;
     background-position: center;
