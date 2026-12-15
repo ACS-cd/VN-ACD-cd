@@ -102,6 +102,43 @@ body {
     font-size: 1.2em;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
 }
+/*estilo de James*/
+.james {
+    position: absolute;
+    top: -30px; /*Posición encima de la caja de texto*/
+    left: 20px;
+    background-color: rgb(207, 135, 240);
+    color: white;
+    border-radius: 5px;
+    border: 1px solid #ffffff;
+    padding: 5px 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
+}
+/*estilo de Meowth*/
+.meowth {
+    position: absolute;
+    top: -30px; /*Posición encima de la caja de texto*/
+    left: 20px;
+    background-color: rgb(206, 199, 110);
+    color: rgb(250, 243, 243);
+    border-radius: 5px;
+    border: 1px solid #ffffff;
+    padding: 5px 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
+}
+
+#sprite.objeto-pokeball {
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-height: 160px;
+    width: auto;
+    z-index: 2;
+}
 
 /*Estilo del botón de elección*/
 #caja-opciones {
@@ -115,7 +152,7 @@ body {
     width: 60%;
     z-index: 3; /* Por encima del sprite y de la caja de texto */
 }
-
+/*CSS del botón de elección.*/
 .boton-opcion {
     background-color: rgba(15, 15, 25, 0.92);
     color: white;
@@ -133,6 +170,7 @@ body {
     transform: scale(1.03);
 }
 
+/*Diseño de la barra de vida*/
 #barra-vida {
     display: none;
     width: 200px;
