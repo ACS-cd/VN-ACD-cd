@@ -17,9 +17,20 @@
         <!--Sprites de personajes  -->
         <img id="sprite" src="Media/jessie.png" alt="Sprite de Jessie de Pokemon con el uniforme de Team Rocket">
 
-        <!--Barra de vida-->
-        <div id="barra-vida">
-            <div id="relleno-vida"></div>
+        <!-- Caja estilo Pokémon -->
+        <div id="hud-pokemon">
+            <div class="hud-fila-superior">
+                <span id="pokemon-nombre">POKÉMON</span>
+                <span id="pokemon-nivel">Lv.5</span>
+            </div>
+            <div class="hud-fila-inferior">
+                <div id="capsula-hp">
+                    <span class="texto-hp">HP</span>
+                    <div id="barra-vida">
+                        <div id="relleno-vida"></div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!--caja de texto-->
@@ -49,8 +60,11 @@
         const cajaOpciones      = document.getElementById('caja-opciones');
         const botonOpcion1      = document.getElementById('opcion1');
         const botonOpcion2      = document.getElementById('opcion2');
+        const hudPokemon    = document.getElementById('hud-pokemon');
+        const pokemonNombre = document.getElementById('pokemon-nombre');
+        const pokemonNivel  = document.getElementById('pokemon-nivel');
         const rellenoVida       = document.getElementById('relleno-vida');
-        const barraVida         = document.getElementById('barra-vida');
+        
         
 
         // Variables de estado de las decisiones
@@ -61,29 +75,34 @@
         let enBatalla      = false;
 
         //Stats para la batalla. Meter la barra en los diálogos específicos con barra:true.
-        let vidaActual  = 10;
-        const vidaMax   = 10;
+        let vidaActual  = 105;
+        const vidaMax   = 105;
 
         function actualizarBarra() {
             const porcentaje = (vidaActual / vidaMax) * 100;
             rellenoVida.style.width = porcentaje + "%";
-            // Cambia a naranja/rojo si le queda poca vida
-            if (porcentaje <= 30) {
-                rellenoVida.style.backgroundColor = "#e84118";
-            } else if (porcentaje <= 60) {
-                rellenoVida.style.backgroundColor = "#fbc531";
+
+            if (porcentaje <= 25) {
+                rellenoVida.style.backgroundColor = "#e84118"; // Rojo crítico
+            } else if (porcentaje <= 50) {
+                rellenoVida.style.backgroundColor = "#fbc531"; // Amarillo
             } else {
-                rellenoVida.style.backgroundColor = "#2ecc71";
+                rellenoVida.style.backgroundColor = "#4cd97b"; // Verde
             }
         }
 
-        function recibirDano(dano) { //Para llamarlo en un diálogo o batalla específica usar dano: numero
-            vidaActual -=dano;
+        function recibirDano(dano) {
+            vidaActual -= dano;
             if (vidaActual < 0) vidaActual = 0;
-            actualizarBarraVida();
+            actualizarBarra();
         }
+        const opcionesBatalla = [
+            { texto: "Placaje (5 daño)", valor: "atacar_piedra" },
+            { texto: "Arañazo (9 daño)", valor: "atacar_placaje" },
+            { texto: "Pokeball",         valor: "lanzar_pokeball" }
+        ];
 
-        //Lista de diálogos con su sprite correspondiente (en este caso, solo se muestra el sprite de Jessie)
+        //Lista de diálogos con su sprite correspondiente, fondo y CSS.
         const dialogos = [
             {nombre: "???",         clase: "desconocido",          sprite:null,                     fondo: null,                texto: "..."},
             {nombre: "???",         clase: "desconocido",          sprite:null,                     fondo: null,                texto: "¡HEY! Este respira, meowth."},
@@ -128,13 +147,20 @@
              {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",      fondo: "Media/prado.jpeg",  texto: "¡A callar! Que elija el mocoso."},
              {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",         fondo: "Media/prado.jpeg",  texto: "Tú, ¿a quién quieres usar?"},
              {nombre: "Jugador",     clase: "jugador",              sprite: null,                       fondo: "Media/prado.jpeg",  texto: "...",
-                //Tres opciones con diálogos únicos pero no cambia la historia.
+                //Tres opciones con diálogos únicos pero no cambian la historia.
                 opciones: [
                     {texto: "Meowth",   valor: "Opmeowth"},
                     {texto: "James",    valor: "Opjames"},
                     {texto: "Nadie",    valor: "Opnadie"},
                 ]
              },
+
+             // Inicio de batalla
+            {nombre: "Jessie",          clase: "jessie",           sprite: "Media/jessiemad.png",   fondo: "Media/prado.jpeg",               texto: "¡Pues haz algo tú antes de que se escape!"},
+            {nombre: "",                clase: "",                 sprite: null,                    fondo: "Media/prado.jpeg",  barra: true, texto: "¡El Pokémon salvaje te bloquea el paso! ¿Qué haces?",
+                opciones: opcionesBatalla
+            }
+
         ];
 
         //índice del diálogo actual
@@ -168,7 +194,8 @@
             } else {
                 sprite.style.display            = "none";
             }
-
+            
+            //Opciones, cambia si son 2 o 3.
             if (dialogoActual.opciones) {
                 continuar.style.display    = "none";
                 cajaOpciones.style.display = "flex";
@@ -186,11 +213,16 @@
                 cajaOpciones.style.display = "none";
             }
 
-            // Control de la barra de vida en combate
+            // Control de la caja HUD estilo Pokémon en combate
             if (dialogoActual.barra !== undefined) {
                 enBatalla = dialogoActual.barra;
+                if (enBatalla) {
+                    pokemonNombre.textContent = dialogoActual.enemigoNombre || "POKÉMON";
+                    pokemonNivel.textContent  = "Lv" + (dialogoActual.enemigoNivel || 5);
+                    actualizarBarra(); // Dibuja el estado actual de la barra
+                }
             }
-            barraVida.style.display = enBatalla ? "block" : "none";
+            hudPokemon.style.display = enBatalla ? "block" : "none";
 
             // Aplicar daño si la línea lo indica
             if (dialogoActual.dano) {
@@ -221,7 +253,7 @@
                 meowthelegido = true;
                 respuesta = { 
                     nombre: "Meowth", clase: "meowth", sprite: null, fondo: "Media/prado.jpeg", 
-                    texto: "¡Ay, Meowth! ¿¡Pero bueno quién te crees?! No soy tu pokemon solo porque soy un pokemon." 
+                    texto: "¡Ay, Meowth! ¿¡Pero bueno quién te crees?! No soy tu pokemon sólo porque soy un pokemon." 
                 };
             } else if (valor === "Opjames") {
                 jameselegido = true;
@@ -235,6 +267,63 @@
                     nombre: "Jessie", clase: "jessie", sprite: "Media/jessiemad.png", fondo: "Media/prado.jpeg",
                     texto: "¿¡Cómo que nadie?!"
                 };
+            }
+
+            if (respuesta) {
+                dialogos.splice(indiceDialogo + 1, 0, respuesta);
+                indiceDialogo++;
+                mostrarDialogo();
+            }
+
+            // Decisión 3: Turnos de batalla
+            else if (valor === "atacar_piedra" || valor === "atacar_placaje") {
+                const danoHecho = (valor === "atacar_piedra") ? 5 : 9;
+                const vidaRestante = Math.max(0, vidaActual - danoHecho);
+
+                if (vidaRestante > 0) {
+                    const turnoSiguiente = [
+                        {
+                            nombre: "", clase: "", sprite: null, fondo: "Media/prado.jpeg",
+                            dano: danoHecho,
+                            texto: `¡Le has quitado ${danoHecho} PS! Al Pokémon salvaje le quedan ${vidaRestante} PS.`
+                        },
+                        {
+                            nombre: "", clase: "", sprite: null, fondo: "Media/prado.jpeg",
+                            texto: "¿Cuál es tu siguiente movimiento?",
+                            opciones: opcionesBatalla
+                        }
+                    ];
+                    dialogos.splice(indiceDialogo + 1, 0, ...turnoSiguiente);
+                    indiceDialogo++;
+                    mostrarDialogo();
+                    return;
+                } else {
+                    respuesta = {
+                        nombre: "Jessie", clase: "jessie", sprite: "Media/jessiemad.png", fondo: "Media/prado.jpeg",
+                        dano: danoHecho,
+                        barra: false,
+                        texto: "¡¿Pero qué haces, bestia?! ¡Lo has debilitado, así no puedo capturarlo!"
+                    };
+                }
+            } else if (valor === "lanzar_pokeball") {
+                if (vidaActual <= 10) { // Capturable cuando esté a mitad de vida o menos
+                    respuesta = {
+                        nombre: "", clase: "", sprite: "Media/Pokeball.png", spriteClase: "objeto-pokeball", fondo: "Media/prado.jpeg",
+                        barra: false,
+                        texto: "¡1... 2... 3... Clic! ¡Has atrapado al Pokémon salvaje!"
+                    };
+                } else {
+                    const falloCaptura = [
+                        {nombre: "", clase: "", sprite: null, fondo: "Media/prado.jpeg", texto: "¡Oh no! Tiene demasiada energía y ha roto la Pokéball."},
+                        {nombre: "", clase: "", sprite: null, fondo: "Media/prado.jpeg", texto: "Debilítalo primero antes de volver a intentarlo.",
+                            opciones: opcionesBatalla }
+                    ];
+                    
+                    dialogos.splice(indiceDialogo + 1, 0, ...falloCaptura);
+                    indiceDialogo++;
+                    mostrarDialogo();
+                    return;
+                }
             }
 
             if (respuesta) {

@@ -171,18 +171,95 @@ body {
 }
 
 /*Diseño de la barra de vida*/
-#barra-vida {
-    display: none;
-    width: 200px;
-    height: 20px;
-    background: #444;
+
+#hud-pokemon {
+    display: none; /* Se activa en combate */
+    position: absolute;
+    top: 25px;
+    left: 25px; /* En los juegos el rival sale arriba a la izquierda; cámbialo a right: 25px si lo prefieres a la derecha */
+    width: 260px;
+    background-color: #f8f5d6;
+    color: #303030;
+    border: 3px solid #2b3a30;
+    border-radius: 12px 4px 12px 4px;
+    box-shadow: 4px 4px 0px #4c5c52;
+    padding: 8px 14px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    z-index: 3;
+}
+
+/* Fila superior: Nombre a la izquierda y nivel a la derecha */
+.hud-fila-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+/* Fila inferior: cápsula de HP alineada a la derecha */
+.hud-fila-inferior {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Cápsula que contiene "HP" y la barra */
+#capsula-hp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #3b4740;
+    padding: 3px 6px 3px 8px;
     border-radius: 10px;
+    width: 82%;
+}
+
+.texto-hp {
+    color: #f5a623;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 0px #1a1a1a;
+}
+
+/* Carril de la barra de vida */
+#barra-vida {
+    flex: 1;
+    height: 10px;
+    background-color: #555e58;
+    border: 1.5px solid #ffffff;
+    border-radius: 6px;
     overflow: hidden;
 }
 
-#rellenobarra {
+/* Relleno verde que baja con el daño */
+#relleno-vida {
     width: 100%;
     height: 100%;
-    background: limegreen;
-    transition: width 0.3s;
+    background-color: #4cd97b;
+    transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/*Estilo del footer*/
+#pie-pagina {
+    text-align: center;
+    color: #a4b0be;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+#pie-pagina p {
+    margin: 4px 0;
+}
+
+#pie-pagina strong {
+    color: #ffffff;
+}
+
+#pie-pagina .aviso-legal {
+    font-size: 0.75rem;
+    color: #747d8c;
+    margin-top: 6px;
 }
