@@ -50,20 +50,33 @@
         const botonOpcion1      = document.getElementById('opcion1');
         const botonOpcion2      = document.getElementById('opcion2');
         const rellenoVida       = document.getElementById('relleno-vida');
+        const barraVida         = document.getElementById('barra-vida');
+        
 
         // Variables de estado de las decisiones
         let jessieEnfadada = false;
         let meowthelegido  = false;
         let jameselegido   = false;
         let nadieelegido   = false;
+        let enBatalla      = false;
 
         //Stats para la batalla. Meter la barra en los diálogos específicos con barra:true.
         let vidaActual  = 10;
         const vidaMax   = 10;
+
         function actualizarBarra() {
-            const porcentaje = vidaActual / vidaMax * 100;
-            rellenoVida.style.width= porcentaje + "%";
+            const porcentaje = (vidaActual / vidaMax) * 100;
+            rellenoVida.style.width = porcentaje + "%";
+            // Cambia a naranja/rojo si le queda poca vida
+            if (porcentaje <= 30) {
+                rellenoVida.style.backgroundColor = "#e84118";
+            } else if (porcentaje <= 60) {
+                rellenoVida.style.backgroundColor = "#fbc531";
+            } else {
+                rellenoVida.style.backgroundColor = "#2ecc71";
+            }
         }
+
         function recibirDano(dano) { //Para llamarlo en un diálogo o batalla específica usar dano: numero
             vidaActual -=dano;
             if (vidaActual < 0) vidaActual = 0;
@@ -102,7 +115,7 @@
              {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",         fondo: "Media/prado.jpeg",  texto: "Anda toma, ve a buscarme un pokemon para pagarme."},
 
              {nombre: "",            clase: "",                     sprite: "Media/Pokeball.png",       spriteClase: "objeto-pokeball",   fondo: "Media/prado.jpeg",  texto: "Has obtenido una pokeball.",},
-             
+
              {nombre: "???",         clase: "desconocido",          sprite: null,                       fondo: "Media/prado.jpeg",  texto: "¡!"},
              {nombre: "???",         clase: "desconocido",          sprite: null,                       fondo: "Media/prado.jpeg",  texto: "Chirrido"},
              {nombre: "",            clase: "",                     sprite: null,                       fondo: "Media/prado.jpeg",  texto: "¡Ha aparecido un pokemon salvaje!"},
@@ -171,6 +184,17 @@
             } else {
                 continuar.style.display    = "inline-block";
                 cajaOpciones.style.display = "none";
+            }
+
+            // Control de la barra de vida en combate
+            if (dialogoActual.barra !== undefined) {
+                enBatalla = dialogoActual.barra;
+            }
+            barraVida.style.display = enBatalla ? "block" : "none";
+
+            // Aplicar daño si la línea lo indica
+            if (dialogoActual.dano) {
+                recibirDano(dialogoActual.dano);
             }
         }
 
