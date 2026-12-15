@@ -172,11 +172,14 @@ body {
 
 /*Diseño de la barra de vida*/
 
-#hud-pokemon {
-    display: none; /* Se activa en combate */
+/* =========================================================
+   CAJAS DE ESTADO ESTILO POKÉMON (RIVAL Y JUGADOR)
+   ========================================================= */
+
+/* Estilos compartidos para ambas cajas HUD */
+#hud-pokemon, #hud-jugador {
+    display: none; /* Se activan al entrar en combate desde JS */
     position: absolute;
-    top: 25px;
-    left: 25px; /* En los juegos el rival sale arriba a la izquierda; cámbialo a right: 25px si lo prefieres a la derecha */
     width: 260px;
     background-color: #f8f5d6;
     color: #303030;
@@ -189,7 +192,19 @@ body {
     z-index: 3;
 }
 
-/* Fila superior: Nombre a la izquierda y nivel a la derecha */
+/* Posición del rival (arriba a la izquierda) */
+#hud-pokemon {
+    top: 25px;
+    left: 25px;
+}
+
+/* Posición del jugador (abajo a la derecha, justo encima de #cajatexto) */
+#hud-jugador {
+    bottom: 165px;
+    right: 40px;
+}
+
+/* Fila superior: Nombre a la izquierda y Nivel a la derecha */
 .hud-fila-superior {
     display: flex;
     justify-content: space-between;
@@ -205,8 +220,8 @@ body {
     justify-content: flex-end;
 }
 
-/* Cápsula que contiene "HP" y la barra */
-#capsula-hp {
+/* Cápsula oscura que envuelve "HP" y la barra */
+#capsula-hp, #capsula-hp-jugador {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -216,16 +231,17 @@ body {
     width: 82%;
 }
 
+/* Etiqueta "HP" en amarillo intenso */
 .texto-hp {
-    color: #f5a623;
-    font-size: 0.78rem;
+    color: #ffd32a;
+    font-size: 0.8rem;
     font-weight: 900;
     letter-spacing: 0.5px;
     text-shadow: 1px 1px 0px #1a1a1a;
 }
 
-/* Carril de la barra de vida */
-#barra-vida {
+/* Carril gris oscuro de la barra */
+#barra-vida, #barra-vida-jugador {
     flex: 1;
     height: 10px;
     background-color: #555e58;
@@ -234,12 +250,20 @@ body {
     overflow: hidden;
 }
 
-/* Relleno verde que baja con el daño */
-#relleno-vida {
+/* Relleno verde de la vida (baja y cambia de color por JS) */
+#relleno-vida, #relleno-vida-jugador {
     width: 100%;
     height: 100%;
     background-color: #4cd97b;
     transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Contador numérico debajo de tu barra (ej. 20 / 20) */
+#texto-ps-jugador {
+    text-align: right;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    color: #2b3a30;
 }
 
 /*Estilo del footer*/
