@@ -40,4 +40,21 @@ Añadidas líneas de diálogo. Sprite y fondo específico en línea 80 ausente.
 CSS:
 Cambio de color en clase .boton-opcion y boton-hover.
 
+Sesión 4 y 5:
+HTML:
+Arregladas líneas de guión.
+Añadidas líneas y HUD de jugador para batalla.
+
+CSS:
+Añadidas clases nuevas para batalla.
+HUD de usuario y enemigo para batalla.
+Edición de los botones sólo durante batalla.
+
+JavaScript: 
+Editados stats de batalla.
+Añadidas animaciones a pokeball.
+Barras de vidas interactivas.
+Nuevas opciones de botones y diálogos.
+Añadidas constrains para batalla.
+
 Fecha de inicio 07122026
