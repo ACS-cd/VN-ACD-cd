@@ -144,8 +144,8 @@
         }
 
         const opcionesBatalla = [
-            { texto: "Placaje (5 daño)", valor: "atacar_piedra" },
-            { texto: "Arañazo (9 daño)", valor: "atacar_placaje" },
+            { texto: "Placaje ", valor: "atacar_piedra" },
+            { texto: "Arañazo ", valor: "atacar_placaje" },
             { texto: "Pokeball",         valor: "lanzar_pokeball" }
         ];
 
@@ -201,7 +201,7 @@
 
             // Inicio de batalla
             {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",   fondo: "Media/prado.jpeg",  texto: "¡Pues haz algo tú antes de que se escape!"},
-            {nombre: "",            clase: "",                     sprite: null,                    fondo: "Media/prado.jpeg",  barra: true, enemigoNombre: "SALVAJE", enemigoNivel: 5, texto: "¡El Pokémon salvaje te bloquea el paso! ¿Qué haces?",
+            {nombre: "",            clase: "",                     sprite: null,                    fondo: "Media/prado.jpeg",  barra: true, enemigoNombre: "SALVAJE", enemigoNivel: 20, texto: "¡El Pokémon salvaje te bloquea el paso!",
                 opciones: opcionesBatalla
             }
         ];
@@ -234,10 +234,21 @@
                 sprite.style.display            = "none";
             }
             
+            // Control de botones de opciones (normal vs estilo Pokémon en batalla)
             if (dialogoActual.opciones) {
-                continuar.style.display    = "none";
-                cajaOpciones.style.display = "flex";
-                cajaOpciones.innerHTML     = "";
+                continuar.style.display = "none";
+                cajaOpciones.innerHTML  = "";
+
+                // Comprobamos si esta línea activa el combate o ya estábamos en combate
+                const esCombateActual = (dialogoActual.barra !== undefined) ? dialogoActual.barra : enBatalla;
+
+                if (esCombateActual) {
+                    cajaOpciones.className     = "modo-batalla";
+                    cajaOpciones.style.display = "grid";
+                } else {
+                    cajaOpciones.className     = "";
+                    cajaOpciones.style.display = "flex";
+                }
 
                 dialogoActual.opciones.forEach(opcion => {
                     const btn = document.createElement('button');
@@ -249,6 +260,7 @@
             } else {
                 continuar.style.display    = "inline-block";
                 cajaOpciones.style.display = "none";
+                cajaOpciones.className     = "";
             }
 
             if (dialogoActual.barra !== undefined) {
@@ -355,7 +367,11 @@
             } else if (valor === "lanzar_pokeball") {
                 if (vidaActual <= 10) {
                     respuesta = {
-                        nombre: "", clase: "", sprite: "Media/Pokeball.png", spriteClase: "objeto-pokeball", fondo: "Media/prado.jpeg",
+                        nombre: "", 
+                        clase: "", 
+                        sprite: "Media/Pokeball.png", 
+                        spriteClase: "captura-pokeball", //Animación
+                        fondo: "Media/prado.jpeg",
                         barra: false,
                         texto: "¡1... 2... 3... Clic! ¡Has atrapado al Pokémon salvaje!"
                     };

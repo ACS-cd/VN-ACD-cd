@@ -61,6 +61,12 @@ body {
     z-index: 2; /*Texto encima del sprite*/
 }
 
+/* Cuando el menú blanco está visible, el texto ocupa solo la mitad izquierda */
+#cajatexto.texto-batalla #dialogo {
+    max-width: 48%;
+    margin: 0;
+}
+
 /*Estilo del nombre de Jessie*/
 .jessie {
     position: absolute;
@@ -170,12 +176,6 @@ body {
     transform: scale(1.03);
 }
 
-/*Diseño de la barra de vida*/
-
-/* =========================================================
-   CAJAS DE ESTADO ESTILO POKÉMON (RIVAL Y JUGADOR)
-   ========================================================= */
-
 /* Estilos compartidos para ambas cajas HUD */
 #hud-pokemon, #hud-jugador {
     display: none; /* Se activan al entrar en combate desde JS */
@@ -240,6 +240,70 @@ body {
     text-shadow: 1px 1px 0px #1a1a1a;
 }
 
+/*Clase específica para botones de batalla*/
+
+#caja-opciones.modo-batalla {
+    top: auto;
+    left: auto;
+    bottom: 20px;           /* Alineado con la altura de #cajatexto */
+    right: 40px;            /* Pegado a la derecha */
+    transform: none;        /* Anula el centrado de las decisiones normales */
+    
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas estilo FIGHT / BAG */
+    gap: 8px 16px;
+    width: 340px;
+    
+    background-color: #ffffff;
+    border: 4px solid #585868;
+    outline: 3px solid #282830; /* Doble borde retro de GBA */
+    border-radius: 6px;
+    padding: 14px 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+    z-index: 4;
+}
+
+/* Estilo de cada opción dentro del menú de batalla */
+#caja-opciones.modo-batalla .boton-opcion {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: #303030;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    font-weight: 900;
+    text-align: left;
+    padding: 4px 4px 4px 18px; /* Espacio a la izquierda para la flecha ▶ */
+    position: relative;
+    transform: none;
+    transition: none;
+}
+
+/* Flechita triangular oculta por defecto */
+#caja-opciones.modo-batalla .boton-opcion::before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #303030;
+    font-size: 0.85rem;
+    opacity: 0;
+}
+
+/* Al pasar el ratón o enfocar, aparece la flecha ▶ */
+#caja-opciones.modo-batalla .boton-opcion:hover,
+#caja-opciones.modo-batalla .boton-opcion:focus {
+    background: transparent;
+    transform: none;
+    color: #000000;
+}
+
+#caja-opciones.modo-batalla .boton-opcion:hover::before,
+#caja-opciones.modo-batalla .boton-opcion:focus::before {
+    opacity: 1;
+}
+
 /* Carril gris oscuro de la barra */
 #barra-vida, #barra-vida-jugador {
     flex: 1;
@@ -286,4 +350,68 @@ body {
     font-size: 0.75rem;
     color: #747d8c;
     margin-top: 6px;
+}
+
+/*Keyframes*/
+
+/* Animación 1: Cuando obtienes el objeto */
+@keyframes flotarPokeball {
+    0% {
+        transform: translate(-50%, -50%) translateY(0px);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateY(-15px);
+    }
+    100% {
+        transform: translate(-50%, -50%) translateY(0px);
+    }
+}
+
+/* Animación 2: Tambaleo */
+@keyframes tambaleoCaptura {
+    0%, 100% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    15% {
+        transform: translate(-50%, -50%) rotate(-22deg);
+    }
+    30% {
+        transform: translate(-50%, -50%) rotate(22deg);
+    }
+    45% {
+        transform: translate(-50%, -50%) rotate(-15deg);
+    }
+    60% {
+        transform: translate(-50%, -50%) rotate(15deg);
+    }
+    75% {
+        transform: translate(-50%, -50%) rotate(-6deg);
+    }
+    85% {
+        transform: translate(-50%, -50%) rotate(6deg);
+    }
+}
+
+/* Clase 1: Pokéball flotando*/
+#sprite.objeto-pokeball {
+    top: 38%;
+    left: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    max-height: 160px;
+    width: auto;
+    z-index: 2;
+    animation: flotarPokeball 2s ease-in-out infinite;
+}
+
+/* Clase 2: Pokeball cuando capturas al Pokemon */
+#sprite.captura-pokeball {
+    top: 38%;
+    left: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    max-height: 160px;
+    width: auto;
+    z-index: 2;
+    animation: tambaleoCaptura 1.5s ease-in-out 2; /* Se sacude 2 ciclos y se queda quieta */
 }
