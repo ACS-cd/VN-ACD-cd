@@ -93,6 +93,7 @@
         let jameselegido   = false;
         let nadieelegido   = false;
         let enBatalla      = false;
+        let audioActual    = null;
 
         // Stats Enemigo
         let vidaActual  = 20;
@@ -181,14 +182,14 @@
             {nombre: "",            clase: "",                     sprite: "Media/Pokeball.png",    spriteClase: "objeto-pokeball", fondo: "Media/prado.jpeg", texto: "Has obtenido una pokeball."},
 
             {nombre: "???",         clase: "desconocido",          sprite: null,                    fondo: "Media/prado.jpeg",  texto: "¡!"},
-            {nombre: "???",         clase: "desconocido",          sprite: null,                    fondo: "Media/prado.jpeg",  texto: "Chirrido"},
+            {nombre: "???",         clase: "desconocido",          sprite: null,                    fondo: "Media/prado.jpeg",  texto: "Chirrido", sonido: "Media/pikachu.mp3"},
             {nombre: "",            clase: "",                     sprite: null,                    fondo: "Media/prado.jpeg",  texto: "¡Ha aparecido un pokemon salvaje!"},
             {nombre: "Un. . .",     clase: "jessie",               sprite: "Media/jessie.png",      fondo: "Media/prado.jpeg",  texto: "¡Rápido mocoso, atrapa ese. . .!"},
             {nombre: "Jugador",     clase: "jugador",              sprite: null,                    fondo: "Media/prado.jpeg",  texto: "¡¿Pero yo, por qué?!"},
             {nombre: "Jugador",     clase: "jugador",              sprite: null,                    fondo: "Media/prado.jpeg",  texto: "Si no tengo pokemons, ¿qué quieres, que lo tumbe a guantazos?"},
             {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",      fondo: "Media/prado.jpeg",  texto: "A ver... si no pudieras hacerlo, tampoco ibas a llegar muy lejos."},
             {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",      fondo: "Media/prado.jpeg",  texto: "¡Meowth! A trabajar, para algo eres un pokemon."},
-            {nombre: "Meowth",      clase: "meowth",               sprite: null,                    fondo: "Media/prado.jpeg",  texto: "Soy un pokemon cuando quieres... Me mangoneas como a James."},
+            {nombre: "Meowth",      clase: "meowth",               sprite: "Media/meowth.png",      fondo: "Media/prado.jpeg",  texto: "Soy un pokemon cuando quieres... Me mangoneas como a James."},
             {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",   fondo: "Media/prado.jpeg",  texto: "¡A callar! Que elija el mocoso."},
             {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessie.png",      fondo: "Media/prado.jpeg",  texto: "Tú, ¿a quién quieres usar?"},
             {nombre: "Jugador",     clase: "jugador",              sprite: null,                    fondo: "Media/prado.jpeg",  texto: "...",
@@ -198,15 +199,33 @@
                     {texto: "Nadie",    valor: "Opnadie"}
                 ]
             },
+            {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",      fondo: "Media/prado.jpeg",  texto: "¡Si es que tengo que hacerlo yo todo! Toma, más te vale no debilitarlo."},
 
             // Inicio de batalla
-            {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",   fondo: "Media/prado.jpeg",  texto: "¡Pues haz algo tú antes de que se escape!"},
-            {nombre: "",            clase: "",                     sprite: null,                    fondo: "Media/prado.jpeg",  barra: true, enemigoNombre: "SALVAJE", enemigoNivel: 20, texto: "¡El Pokémon salvaje te bloquea el paso!",
+            {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",                                       fondo: "Media/prado.jpeg",  texto: "¡Así que haz algo tú antes de que se escape!"},
+            {nombre: "",            clase: "",                     sprite: "Media/pikachusalvaje.png", spriteClase: "enemigo-batalla", fondo: "Media/prado.jpeg",  barra: true, enemigoNombre: "Pikachu", enemigoNivel: 20, texto: "¡El Pikachu salvaje te bloquea el paso!", sonido: "Media/pikachu.mp3",
                 opciones: opcionesBatalla
-            }
-        ];
+            },
 
-        let indiceDialogo = 0;
+            {nombre: "" ,           clase: "",                     sprite: "Media/pikachucaptura.png",   fondo: "Media/fondocaptura.jpeg",  barra: false, texto: "¡Has conseguido un Pikachu!"},
+            {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiehappy.png",      fondo: "Media/prado.jpeg",  texto: "¡Perfecto! Ahora dámelo, mocoso."},
+            {nombre: "Jugador",     clase: "jugador",              sprite: null,                         fondo: "Media/prado.jpeg",  texto: "¡Ni hablar!"},
+            {nombre: "Jessie",      clase: "jessie",               sprite: "Media/jessiemad.png",        fondo: "Media/prado.jpeg",  texto: "Ya me harté de ti, mocoso. ¡Meowth, James, a por él!"},
+            {nombre: "James",       clase: "james",                sprite: "Media/james.png",            fondo: "Media/prado.jpeg",  texto: "¡Ahora verás, insolente! ¡Te vas a arrepentir de no darnos el pikachu!"},
+            {nombre: "Meowth",      clase: "meowth",               sprite: "Media/meowth.png",           fondo: "Media/prado.jpeg",  texto: "¡Meowth, bien dicho!"},
+            {nombre: "Jessie",      clase: "jessie",               sprite: null,                         fondo: null,                texto: "¡Ahora verás lo que es bueno, mocos... ¡Oye! ¡¿Quién ha apagado la luz?!"},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: "Media/end.jpeg",    texto: "..."},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: "Media/end.jpeg",    texto: "¿Dónde abré puesto yo el botón de pausa...?"},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: "Media/end.jpeg",    texto: "¡Ah!"},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: "Media/end.jpeg",    texto: "Vaya, no esperaba que llegases hasta aquí tan rápido."},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: "Media/end.jpeg",    texto: "Bueno, no te preocupes, que esto es sólo un prototipo."},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: "Media/end.jpeg",    texto: "Espero que lo hayas disfrutado mucho."},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: "Media/end.jpeg",    texto: "¡Feliz Navidad!¡Nos vemos en la versión final!... O no."},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: "Media/end.jpeg",    texto: "¡Gracias por jugar!"},
+            {nombre: "",            clase: "narrador",             sprite: null,                         fondo: null,                texto: "Fin de la demo."},
+        ]; 
+
+        let indiceDialogo = 0; 
 
         function mostrarDialogo() {
             const dialogoActual = dialogos[indiceDialogo];
@@ -234,7 +253,7 @@
                 sprite.style.display            = "none";
             }
             
-            // Control de botones de opciones (normal vs estilo Pokémon en batalla)
+            // Control de botones de opciones (normal vs estilo en batalla)
             if (dialogoActual.opciones) {
                 continuar.style.display = "none";
                 cajaOpciones.innerHTML  = "";
@@ -282,6 +301,18 @@
             if (dialogoActual.danoJugador) {
                 recibirDanoJugador(dialogoActual.danoJugador);
             }
+
+            if (dialogoActual.sonido) {
+    
+            if (audioActual) {
+            audioActual.pause();
+            audioActual.currentTime = 0;
+            }
+            audioActual = new Audio(dialogoActual.sonido);
+            audioActual.volume = 0.4; // Volumen del 0.0 al 1.0
+            audioActual.play().catch(error => console.log("No se pudo reproducir el audio:", error));
+            }
+
         }
 
         function elegir(valor) {
@@ -302,13 +333,13 @@
             } else if (valor === "Opmeowth") {
                 meowthelegido = true;
                 respuesta = { 
-                    nombre: "Meowth", clase: "meowth", sprite: null, fondo: "Media/prado.jpeg", 
+                    nombre: "Meowth", clase: "meowth", sprite: "Media/meowth.png", fondo: "Media/prado.jpeg", 
                     texto: "¡Ay, Meowth! ¿¡Pero bueno quién te crees?! No soy tu pokemon sólo porque soy un pokemon." 
                 };
             } else if (valor === "Opjames") {
                 jameselegido = true;
                 respuesta = { 
-                    nombre: "James", clase: "james", sprite: null, fondo: "Media/prado.jpeg", 
+                    nombre: "James", clase: "james", sprite: "Media/james.png", fondo: "Media/prado.jpeg", 
                     texto: "¿Eh? Ya sé que soy bonito, cariño. Pero no creas que voy a pelear por ti. Búscate a otro." 
                 };
             } else if (valor === "Opnadie") {
@@ -327,20 +358,20 @@
 
                     const turnoSiguiente = [
                         {
-                            nombre: "", clase: "", sprite: null, fondo: "Media/prado.jpeg",
+                            nombre: "", clase: "", sprite: "Media/pikachusalvaje.png", spriteClase: "enemigo-golpe", fondo: "Media/prado.jpeg",
                             dano: danoHecho,
-                            texto: `¡Le has quitado ${danoHecho} PS! Al Pokémon salvaje le quedan ${vidaRestante} PS.`
+                            texto: `¡Le has quitado ${danoHecho} PS! Al Pikachu salvaje le quedan ${vidaRestante} PS.`
                         },
                         {
-                            nombre: "Pokémon Salvaje", clase: "desconocido", sprite: null, fondo: "Media/prado.jpeg",
+                            nombre: "Pikachu Salvaje", clase: "desconocido", sprite: "Media/pikachusalvaje.png", spriteClase: "enemigo-batalla", fondo: "Media/prado.jpeg",
                             danoJugador: danoEnemigo,
-                            texto: `¡El Pokémon salvaje te contraataca! Pierdes ${danoEnemigo} PS.`
+                            texto: `¡El Pikachu salvaje te contraataca! Pierdes ${danoEnemigo} PS.`
                         }
                     ];
 
                     if (tuVidaRestante > 0) {
                         turnoSiguiente.push({
-                            nombre: "", clase: "", sprite: null, fondo: "Media/prado.jpeg",
+                            nombre: "", clase: "", sprite: "Media/pikachusalvaje.png", spriteClase: "enemigo-batalla", fondo: "Media/prado.jpeg",
                             texto: "¿Cuál es tu siguiente movimiento?",
                             opciones: opcionesBatalla
                         });
@@ -348,7 +379,7 @@
                         turnoSiguiente.push({
                             nombre: "Jessie", clase: "jessie", sprite: "Media/jessiemad.png", fondo: "Media/prado.jpeg",
                             barra: false,
-                            texto: "¡¿Pero qué haces?! ¡Te ha tumbado un bicho salvaje, inútil!"
+                            texto: "¡¿Pero qué haces?! ¡Te ha tumbado un pokemon salvaje, inútil!"
                         });
                     }
 
@@ -381,7 +412,7 @@
 
                     const falloCaptura = [
                         {nombre: "", clase: "", sprite: null, fondo: "Media/prado.jpeg", texto: "¡Oh no! Tiene demasiada energía y ha roto la Pokéball."},
-                        {nombre: "Pokémon Salvaje", clase: "desconocido", sprite: null, fondo: "Media/prado.jpeg", danoJugador: danoEnemigo, texto: `¡Aprovecha para embestirte! Pierdes ${danoEnemigo} PS.`}
+                        {nombre: "Pikachu Salvaje", clase: "desconocido", sprite: "Media/pikachusalvaje.png", spriteClase: "enemigo-golpe", fondo: "Media/prado.jpeg", danoJugador: danoEnemigo, texto: `¡Aprovecha para embestirte! Pierdes ${danoEnemigo} PS.`}
                     ];
 
                     if (tuVidaRestante > 0) {
@@ -394,7 +425,7 @@
                         falloCaptura.push({
                             nombre: "Jessie", clase: "jessie", sprite: "Media/jessiemad.png", fondo: "Media/prado.jpeg",
                             barra: false,
-                            texto: "¡¿Pero qué haces?! ¡Te ha tumbado un bicho salvaje, inútil!"
+                            texto: "¡¿Pero qué haces?! ¡Te ha tumbado un pokemon salvaje, inútil!"
                         });
                     }
                     

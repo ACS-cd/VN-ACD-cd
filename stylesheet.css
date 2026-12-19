@@ -137,6 +137,21 @@ body {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
 }
 
+/*estilo del narrador*/
+.narrador {
+    position: absolute;
+    top: -30px; /*Posición encima de la caja de texto*/
+    left: 20px;
+    background-color: rgb(91, 195, 255);
+    color: rgb(250, 243, 243);
+    border-radius: 5px;
+    border: 1px solid #ffffff;
+    padding: 5px 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.253);
+}
+
 #sprite.objeto-pokeball {
     top: 38%;
     left: 50%;
@@ -354,7 +369,7 @@ body {
 
 /*Keyframes*/
 
-/* Animación 1: Cuando obtienes el objeto */
+/* Cuando obtienes el objeto */
 @keyframes flotarPokeball {
     0% {
         transform: translate(-50%, -50%) translateY(0px);
@@ -367,7 +382,7 @@ body {
     }
 }
 
-/* Animación 2: Tambaleo */
+/*Tambaleo */
 @keyframes tambaleoCaptura {
     0%, 100% {
         transform: translate(-50%, -50%) rotate(0deg);
@@ -392,7 +407,7 @@ body {
     }
 }
 
-/* Clase 1: Pokéball flotando*/
+/* Pokéball flotando*/
 #sprite.objeto-pokeball {
     top: 38%;
     left: 50%;
@@ -404,7 +419,7 @@ body {
     animation: flotarPokeball 2s ease-in-out infinite;
 }
 
-/* Clase 2: Pokeball cuando capturas al Pokemon */
+/* Pokeball cuando capturas al Pokemon */
 #sprite.captura-pokeball {
     top: 38%;
     left: 50%;
@@ -414,4 +429,56 @@ body {
     width: auto;
     z-index: 2;
     animation: tambaleoCaptura 1.5s ease-in-out 2; /* Se sacude 2 ciclos y se queda quieta */
+}
+
+/* Idle*/
+@keyframes boteEnemigo {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0px);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-8px);
+    }
+}
+
+/* Daño*/
+@keyframes recibirGolpe {
+    0%, 100% {
+        transform: translateX(-50%) translateX(0px);
+        opacity: 1;
+    }
+    20% {
+        transform: translateX(-50%) translateX(-10px);
+        opacity: 0.4;
+    }
+    40% {
+        transform: translateX(-50%) translateX(10px);
+        opacity: 1;
+    }
+    60% {
+        transform: translateX(-50%) translateX(-8px);
+        opacity: 0.4;
+    }
+    80% {
+        transform: translateX(-50%) translateX(8px);
+        opacity: 1;
+    }
+}
+
+/*Combate*/
+#sprite.enemigo-batalla {
+    bottom: 240px;      /* Ajusta la altura según tu fondo */
+    left: 50%;          /* Centrado o más a la derecha (ej: 65%) */
+    max-height: 200px;
+    z-index: 1;
+    animation: boteEnemigo 1.6s ease-in-out infinite;
+}
+
+/*Cuando recibe daño */
+#sprite.enemigo-golpe {
+    bottom: 240px;
+    left: 50%;
+    max-height: 200px;
+    z-index: 1;
+    animation: recibirGolpe 0.5s ease-in-out 1;
 }
